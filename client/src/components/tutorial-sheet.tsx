@@ -41,7 +41,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
   {
     icon: 'bookmark-outline',
     title: 'Save your favorites',
-    body: 'Tap the bookmark on a space to save it. Your saved spots and settings, like Anonymous Mode, are on Profile.',
+    body: 'Tap the bookmark on a space to save it. Your saved spots and settings, like Anonymous mode, are on Profile.',
   },
 ];
 

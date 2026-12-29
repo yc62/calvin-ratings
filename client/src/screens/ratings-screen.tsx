@@ -67,7 +67,7 @@ export function RatingsScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Your Rating History</Text>
+          <Text style={styles.sectionTitle}>Your rating history</Text>
           <View style={styles.historyList}>
             {myRatings.map((rating) => {
               const space = getSpaceById(rating.spaceId);

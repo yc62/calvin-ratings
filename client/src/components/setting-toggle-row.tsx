@@ -14,6 +14,8 @@ interface SettingToggleRowProps {
   subtitle: string;
   value: boolean;
   onValueChange: (value: boolean) => void;
+  /** Leaves out the divider, so the last row doesn't double the card's border. */
+  isLast?: boolean;
 }
 
 /**
@@ -26,12 +28,13 @@ interface SettingToggleRowProps {
  * @param subtitle - Short description of the setting.
  * @param value - Current on/off state of the switch.
  * @param onValueChange - Called with the new state when toggled.
+ * @param isLast - Whether this is the last row in its card (no divider).
  */
-export function SettingToggleRow({ icon, title, subtitle, value, onValueChange }: SettingToggleRowProps) {
+export function SettingToggleRow({ icon, title, subtitle, value, onValueChange, isLast = false }: SettingToggleRowProps) {
   return (
     <Pressable
       // No pressed style: only the switch itself changes when the row is tapped.
-      style={styles.row}
+      style={[styles.row, isLast && styles.lastRow]}
       onPress={() => onValueChange(!value)}
       accessibilityRole="switch"
       accessibilityLabel={title}
@@ -39,9 +42,7 @@ export function SettingToggleRow({ icon, title, subtitle, value, onValueChange }
       accessibilityState={{ checked: value }}
       // The web reads aria-checked rather than accessibilityState.
       aria-checked={value}>
-      <View style={styles.iconWrap}>
-        <Ionicons name={icon} size={18} color={Colors.maroon} />
-      </View>
+      <Ionicons name={icon} size={18} color={Colors.textSecondary} />
       <View style={styles.textWrap}>
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.subtitle}>{subtitle}</Text>
@@ -57,17 +58,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingVertical: 12,
+    paddingVertical: 16,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },
-  iconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: Colors.surfaceAlt,
-    alignItems: 'center',
-    justifyContent: 'center',
+  lastRow: {
+    borderBottomWidth: 0,
   },
   textWrap: {
     flex: 1,
@@ -81,6 +77,6 @@ const styles = StyleSheet.create({
     fontFamily: Typography.medium,
     fontSize: 12,
     color: Colors.textSecondary,
-    marginTop: 1,
+    marginTop: 4,
   },
 });

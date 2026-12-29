@@ -25,7 +25,7 @@ export function DeleteSuggestionButton({ suggestion, onDelete }: { suggestion: S
       hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel={`Delete your suggestion ${suggestion.name}`}>
-      <Ionicons name="trash-outline" size={18} color={Colors.danger} />
+      <Ionicons name="trash-outline" size={18} color={Colors.textSecondary} />
     </PressableScale>
   );
 }
@@ -63,8 +63,8 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.border,
-    padding: 14,
-    gap: 6,
+    padding: 16,
+    gap: 8,
   },
   headerRow: {
     flexDirection: 'row',
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   },
   name: {
     flex: 1,
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 15,
     color: Colors.textPrimary,
   },
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   },
   meta: {
     fontFamily: Typography.medium,
-    fontSize: 11,
-    color: Colors.textMuted,
+    fontSize: 12,
+    color: Colors.textSecondary,
   },
 });
