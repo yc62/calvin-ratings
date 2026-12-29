@@ -6,6 +6,7 @@ import { PressableScale } from '@/components/pressable-scale';
 import { Colors, NoiseLabels } from '@/constants/colors';
 import { Typography } from '@/constants/typography';
 import type { Space } from '@/types';
+import { hasCrowdData } from '@/utils/explore';
 import type { RatingSummary } from '@/utils/space-reviews';
 
 interface ExploreSpaceRowProps {
@@ -30,14 +31,14 @@ export function spaceRowDetails(space: Space, { average, count }: RatingSummary)
  * Tapping it opens the space's reviews.
  */
 export function ExploreSpaceRow({ space, summary, displayName = space.name, onPress }: ExploreSpaceRowProps) {
-  const hasCrowdData = summary.count > 0 || space.crowdRating > 0;
+  const showCrowd = hasCrowdData(space, summary);
 
   return (
     <PressableScale
       onPress={onPress}
       scaleTo={0.98}
       accessibilityRole="button"
-      accessibilityLabel={`${space.name}, ${spaceRowDetails(space, summary)}${hasCrowdData ? `, ${space.crowdRating}% busy` : ''}`}
+      accessibilityLabel={`${space.name}, ${spaceRowDetails(space, summary)}${showCrowd ? `, ${space.crowdRating}% busy` : ''}`}
       style={styles.row}>
       <View style={styles.body}>
         <Text style={styles.name} numberOfLines={1}>
@@ -49,7 +50,7 @@ export function ExploreSpaceRow({ space, summary, displayName = space.name, onPr
             {spaceRowDetails(space, summary)}
           </Text>
         </View>
-        {hasCrowdData ? <CapacityMeter capacity={space.crowdRating} showLabel={false} /> : null}
+        {showCrowd ? <CapacityMeter capacity={space.crowdRating} showLabel={false} /> : null}
       </View>
       <Ionicons name="chevron-forward" size={16} color={Colors.textMuted} />
     </PressableScale>
