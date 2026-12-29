@@ -8,7 +8,7 @@ import { Typography } from '@/constants/typography';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
-type Variant = 'primary' | 'outline' | 'ghost' | 'dangerGhost';
+type Variant = 'primary' | 'outline' | 'dangerGhost';
 
 interface ActionButtonProps {
   label: string;
@@ -21,7 +21,6 @@ interface ActionButtonProps {
 const TEXT_COLORS: Record<Variant, string> = {
   primary: Colors.white,
   outline: Colors.maroon,
-  ghost: Colors.textSecondary,
   // For destructive actions that shouldn't compete with the rest of the page.
   dangerGhost: Colors.danger,
 };
@@ -61,9 +60,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.maroon,
     backgroundColor: Colors.surface,
-  },
-  ghost: {
-    paddingVertical: 8,
   },
   dangerGhost: {
     paddingVertical: 12,

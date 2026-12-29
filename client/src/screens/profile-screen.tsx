@@ -34,7 +34,6 @@ export function ProfileScreen() {
     logOut,
     requestAccountDeletion,
     cancelAccountDeletion,
-    finalizeAccountDeletion,
     favorites,
     removeFavorite,
     settings,
@@ -121,7 +120,6 @@ export function ProfileScreen() {
                 &quot;Anonymous user&quot;.
               </Text>
               <ActionButton label="Keep my account" variant="outline" onPress={cancelAccountDeletion} />
-              <ActionButton label="Demo: finish deletion now" variant="ghost" onPress={finalizeAccountDeletion} />
             </View>
           </View>
         ) : null}
