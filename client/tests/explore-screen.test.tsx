@@ -4,9 +4,11 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import { ActionButton } from '@/components/action-button';
+import { CapacityMeter } from '@/components/capacity-meter';
 import { ExploreSpaceRow } from '@/components/explore-space-row';
 import { SearchBar } from '@/components/search-bar';
 import { AppProvider } from '@/context/app-context';
+import { spaces } from '@/data/spaces';
 import { ExploreScreen } from '@/screens/explore-screen';
 
 const mockPush = jest.fn();
@@ -89,5 +91,35 @@ describe('ExploreScreen', () => {
     act(() => pressable(view, 'Open Hekman Library').props.onPress());
     expect(mockPush).toHaveBeenLastCalledWith(expect.stringMatching(/^\/location\/\d+$/));
     act(() => view.unmount());
+  });
+});
+
+describe('ExploreSpaceRow', () => {
+  const rowFor = (count: number, crowdRating: number) => {
+    let view!: ReactTestRenderer;
+    act(() => {
+      view = create(
+        <ExploreSpaceRow
+          space={{ ...spaces[0], crowdRating }}
+          summary={{ average: count ? 4 : 0, count }}
+          onPress={jest.fn()}
+        />,
+      );
+    });
+    return view;
+  };
+  const label = (view: ReactTestRenderer) =>
+    view.root.find((node) => node.props.accessibilityRole === 'button').props.accessibilityLabel;
+
+  it('shows no crowd level for a space nobody has rated', () => {
+    const view = rowFor(0, 0);
+    expect(view.root.findAllByType(CapacityMeter)).toHaveLength(0);
+    expect(label(view)).not.toContain('busy');
+  });
+
+  it('shows 0% busy when a rating really says so', () => {
+    const view = rowFor(1, 0);
+    expect(view.root.findAllByType(CapacityMeter)).toHaveLength(1);
+    expect(label(view)).toContain('0% busy');
   });
 });
