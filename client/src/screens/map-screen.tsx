@@ -5,18 +5,18 @@ import { WebView } from 'react-native-webview';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppHeader } from '@/components/app-header';
-import { PressableScale } from '@/components/pressable-scale';
+import { Chip } from '@/components/chip';
 import { Colors } from '@/constants/colors';
 import { Typography } from '@/constants/typography';
 
 // The library floor plans shown in the floor selector, in display order.
 // `selectedFloor` indexes into this array, so the order here defines the
-// order of the floor buttons.
+// order of the floor buttons. `places` names what is printed on each plan.
 const FLOORS = [
-  { label: 'Floor 2', image: require('@/assets/images/Library_Floor_2_Map.png'), places: 'Reading Room and study tables' },
-  { label: 'Floor 3', image: require('@/assets/images/Library_Floor_3_Map.png'), places: 'Group study rooms and collaboration tables' },
-  { label: 'Floor 4', image: require('@/assets/images/Library_Floor_4_Map.png'), places: 'Silent study floor and individual desks' },
-  { label: 'Floor 5', image: require('@/assets/images/Library_Floor_5_Map.png'), places: 'Upper stacks and quiet study areas' },
+  { label: 'Floor 2', image: require('@/assets/images/Library_Floor_2_Map.png'), places: "Peet's, Commons Square, relaxed seating and the CIT help desk" },
+  { label: 'Floor 3', image: require('@/assets/images/Library_Floor_3_Map.png'), places: 'Reservable study rooms, group tables and the research help desk' },
+  { label: 'Floor 4', image: require('@/assets/images/Library_Floor_4_Map.png'), places: 'Study carrels, group tables and the H. Henry Meeter Center' },
+  { label: 'Floor 5', image: require('@/assets/images/Library_Floor_5_Map.png'), places: 'Group tables, study carrels and the general collection' },
 ];
 
 /**
@@ -32,12 +32,10 @@ export function MapScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
-        <AppHeader title="Campus Map" subtitle="Find your place on campus" />
+        <AppHeader title="Campus map" subtitle="Calvin University and Hekman Library floor plans" />
 
         <View style={styles.section}>
-          <Text style={styles.eyebrow}>Calvin University</Text>
-          <Text style={styles.title}>Campus overview</Text>
-          <Text style={styles.description}>Explore the campus map, then open the library floor plans below.</Text>
+          <Text style={styles.title}>Campus</Text>
           <View style={styles.campusMapCard}>
             <WebView
               source={{ uri: 'https://www.google.com/maps/search/?api=1&query=Calvin+University%2C+3201+Burton+SE%2C+Grand+Rapids%2C+MI+49546' }}
@@ -51,33 +49,27 @@ export function MapScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.eyebrow}>Hekman Library</Text>
-          <Text style={styles.title}>Library floors</Text>
-          <Text style={styles.description}>Choose a floor to see where study areas and rooms are located.</Text>
+          <Text style={styles.title}>Hekman Library floors</Text>
 
           <View style={styles.floorRow}>
             {FLOORS.map((entry, index) => (
-              <PressableScale
+              <Chip
                 key={entry.label}
+                label={entry.label}
+                selected={selectedFloor === index}
                 onPress={() => setSelectedFloor(index)}
-                // Apply the active style only to the currently selected floor.
-                style={[styles.floorButton, selectedFloor === index && styles.floorButtonActive]}
-                accessibilityRole="button"
-                accessibilityState={{ selected: selectedFloor === index }}
-              >
-                <Text style={[styles.floorButtonText, selectedFloor === index && styles.floorButtonTextActive]}>
-                  {entry.label}
-                </Text>
-              </PressableScale>
+              />
             ))}
           </View>
 
           <View style={styles.mapCard}>
-            <Image source={floor.image} style={styles.mapImage} contentFit="contain" />
-            <View style={styles.mapCaption}>
-              <Text style={styles.mapTitle}>{floor.label}</Text>
-              <Text style={styles.mapPlaces}>{floor.places}</Text>
-            </View>
+            <Image
+              source={floor.image}
+              style={styles.mapImage}
+              contentFit="contain"
+              accessibilityLabel={`Hekman Library ${floor.label} plan: ${floor.places}`}
+            />
+            <Text style={styles.mapPlaces}>{floor.places}</Text>
           </View>
         </View>
       </ScrollView>
@@ -95,89 +87,51 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingHorizontal: 20,
-    marginTop: 18,
-    gap: 10,
-  },
-  eyebrow: {
-    fontFamily: Typography.semiBold,
-    fontSize: 12,
-    color: Colors.maroon,
-    textTransform: 'uppercase',
+    marginTop: 24,
+    gap: 12,
   },
   title: {
-    fontFamily: Typography.bold,
-    fontSize: 24,
+    fontFamily: Typography.semiBold,
+    fontSize: 18,
     color: Colors.textPrimary,
-  },
-  description: {
-    fontFamily: Typography.medium,
-    fontSize: 13,
-    lineHeight: 19,
-    color: Colors.textSecondary,
   },
   floorRow: {
     flexDirection: 'row',
     gap: 8,
     flexWrap: 'wrap',
-    marginTop: 4,
-  },
-  floorButton: {
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    backgroundColor: Colors.surface,
-  },
-  floorButtonActive: {
-    backgroundColor: Colors.maroon,
-    borderColor: Colors.maroon,
-  },
-  floorButtonText: {
-    fontFamily: Typography.semiBold,
-    fontSize: 12,
-    color: Colors.textSecondary,
-  },
-  floorButtonTextActive: {
-    color: Colors.white,
   },
   mapCard: {
     overflow: 'hidden',
-    borderRadius: 18,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.surface,
-    marginTop: 6,
   },
   campusMapCard: {
     overflow: 'hidden',
     height: 360,
-    borderRadius: 18,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.surface,
-    marginTop: 6,
   },
   campusMap: {
     flex: 1,
   },
   mapImage: {
     width: '100%',
-    height: 420,
-    backgroundColor: Colors.surfaceAlt,
-  },
-  mapCaption: {
-    padding: 14,
-    gap: 3,
-  },
-  mapTitle: {
-    fontFamily: Typography.bold,
-    fontSize: 16,
-    color: Colors.textPrimary,
+    // The plans' own shape, so they fill the card; capped for wide screens.
+    aspectRatio: 1545 / 2000,
+    maxHeight: 560,
+    // The plans are drawn on white.
+    backgroundColor: Colors.white,
   },
   mapPlaces: {
     fontFamily: Typography.medium,
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textSecondary,
+    padding: 16,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
   },
 });
