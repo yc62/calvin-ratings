@@ -22,10 +22,10 @@ export function EditRatingSheet({ rating, visible, onClose, onSave }: EditRating
   const [timeEditable] = useState(() => canChangeVisitTime(rating, new Date()));
 
   return (
-    <BottomSheet visible={visible} onClose={onClose} title="Edit Rating">
+    <BottomSheet visible={visible} onClose={onClose} title="Edit rating">
       <RatingForm
         editing={rating}
-        submitLabel="Save Changes"
+        submitLabel="Save changes"
         onSubmit={(input) => {
           const changes = ratingChanges(rating, input, timeEditable);
           if (Object.keys(changes).length > 0) onSave(changes);

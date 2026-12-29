@@ -36,14 +36,14 @@ export function RatingsScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <KeyboardAwareScroll showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        <AppHeader title="Your Ratings" subtitle="Share what's happening on campus" />
+        <AppHeader title="Your ratings" subtitle="Rate a space or look back at past ratings" />
 
         <View style={styles.section}>
           <ImpactScoreCard ratingsCount={myRatings.length} helpfulVotes={helpfulVotes} />
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Submit a Rating</Text>
+          <Text style={styles.sectionTitle}>Rate a space</Text>
           <View style={styles.formCard}>
             {/* Rating submission requires a verified Calvin email; otherwise
                 prompt the user to add one in the profile section. */}
@@ -83,7 +83,7 @@ export function RatingsScreen() {
                 />
               );
             })}
-            {myRatings.length === 0 ? <Text style={styles.emptyText}>No ratings yet. Submit your first one above!</Text> : null}
+            {myRatings.length === 0 ? <Text style={styles.emptyText}>No ratings yet</Text> : null}
           </View>
         </View>
       </KeyboardAwareScroll>
@@ -102,17 +102,17 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingHorizontal: 20,
-    marginTop: 18,
+    marginTop: 24,
     gap: 12,
   },
   sectionTitle: {
-    fontFamily: Typography.bold,
-    fontSize: 16,
+    fontFamily: Typography.semiBold,
+    fontSize: 18,
     color: Colors.textPrimary,
   },
   formCard: {
     backgroundColor: Colors.surface,
-    borderRadius: 18,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.border,
     padding: 16,
@@ -121,7 +121,6 @@ const styles = StyleSheet.create({
     fontFamily: Typography.medium,
     fontSize: 13,
     color: Colors.textSecondary,
-    marginBottom: 8,
   },
   historyList: {
     gap: 12,

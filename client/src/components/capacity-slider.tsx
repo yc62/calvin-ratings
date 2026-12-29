@@ -113,7 +113,7 @@ export function CapacitySlider({ value, onChange }: CapacitySliderProps) {
   return (
     <View>
       <View style={styles.valueRow}>
-        <Text style={[styles.valueLabel, held && styles.valueLabelHeld, { color }]}>{`${value}% · ${label}`}</Text>
+        <Text style={styles.valueLabel}>{`${value}% · ${label}`}</Text>
       </View>
       <View
         style={[styles.touchArea, WEB_NO_SCROLL]}
@@ -190,13 +190,12 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   valueLabel: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 14,
+    fontVariant: ['tabular-nums'],
+    color: Colors.textPrimary,
     // Dragging with a mouse on the web would otherwise select the labels.
     userSelect: 'none',
-  },
-  valueLabelHeld: {
-    fontSize: 16,
   },
   touchArea: {
     height: TOUCH_HEIGHT,
@@ -243,8 +242,8 @@ const styles = StyleSheet.create({
   },
   endLabel: {
     fontFamily: Typography.medium,
-    fontSize: 11,
-    color: Colors.textMuted,
+    fontSize: 12,
+    color: Colors.textSecondary,
     userSelect: 'none',
   },
 });

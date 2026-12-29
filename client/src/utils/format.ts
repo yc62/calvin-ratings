@@ -37,6 +37,12 @@ export function getKnightTier(ratingsCount: number): KnightTier {
   return { label: current.label, next: next.label, progress: Math.min(Math.max(progress, 0), 1) };
 }
 
+// How many more ratings reach the next tier; 0 at the top tier.
+export function ratingsToNextTier(ratingsCount: number): number {
+  const next = TIERS.find((tier) => tier.min > ratingsCount);
+  return next ? next.min - ratingsCount : 0;
+}
+
 export function formatDate(timestamp: number): string {
   return new Date(timestamp).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 }

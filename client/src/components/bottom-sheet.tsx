@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   title: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 18,
     color: Colors.textPrimary,
   },
