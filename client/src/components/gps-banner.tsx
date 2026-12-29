@@ -54,9 +54,7 @@ export function GpsBanner({
     return (
       <View style={styles.container}>
         <View style={styles.header}>
-          <View style={styles.iconWrap}>
-            <Ionicons name="location" size={18} color={Colors.white} />
-          </View>
+          <Ionicons name="location-outline" size={18} color={Colors.goldSoft} />
           <View style={styles.textWrap}>
             <Text style={styles.title}>{`You're at ${building.name}`}</Text>
             <Text style={styles.subtitle}>
@@ -139,7 +137,7 @@ export function GpsBanner({
     'not-near': {
       icon: 'map-outline',
       title: "You're not near a rated building",
-      subtitle: 'Tap to check again when you get to one.',
+      subtitle: 'Tap to check again when you get to one',
       label: 'Check my location again',
       onPress: onRetry,
     },
@@ -147,7 +145,7 @@ export function GpsBanner({
     found: {
       icon: 'map-outline',
       title: "You're not near a rated building",
-      subtitle: 'Tap to check again.',
+      subtitle: 'Tap to check again',
       label: 'Check my location again',
       onPress: onRetry,
     },
@@ -160,14 +158,12 @@ export function GpsBanner({
       accessibilityRole="button"
       accessibilityLabel={prompt.label}
       style={[styles.container, styles.row]}>
-      <View style={styles.iconWrap}>
-        <Ionicons name={prompt.icon} size={18} color={Colors.white} />
-      </View>
+      <Ionicons name={prompt.icon} size={18} color={Colors.goldSoft} />
       <View style={styles.textWrap}>
         <Text style={styles.title}>{prompt.title}</Text>
         <Text style={styles.subtitle}>{prompt.subtitle}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={Colors.white} />
+      <Ionicons name="chevron-forward" size={18} color={Colors.goldSoft} />
     </PressableScale>
   );
 }
@@ -176,7 +172,7 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.maroon,
     borderRadius: 16,
-    padding: 14,
+    padding: 16,
     gap: 12,
   },
   row: {
@@ -188,35 +184,27 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  iconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: Colors.maroonSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   textWrap: {
     flex: 1,
   },
   title: {
     fontFamily: Typography.semiBold,
-    fontSize: 13,
-    color: Colors.goldSoft,
+    fontSize: 16,
+    color: Colors.white,
   },
   subtitle: {
-    fontFamily: Typography.bold,
-    fontSize: 15,
-    color: Colors.white,
-    marginTop: 2,
+    fontFamily: Typography.medium,
+    fontSize: 13,
+    color: Colors.goldSoft,
+    marginTop: 4,
   },
   floorRow: {
     gap: 8,
   },
   floorChip: {
     paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 999,
+    paddingVertical: 8,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.5)',
   },
@@ -236,16 +224,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
+    gap: 8,
     backgroundColor: Colors.white,
-    borderRadius: 12,
-    paddingVertical: 10,
+    borderRadius: 8,
+    paddingVertical: 12,
   },
   rateButtonDisabled: {
     opacity: 0.6,
   },
   rateText: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 14,
     color: Colors.maroon,
   },

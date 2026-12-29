@@ -54,19 +54,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingHorizontal: 20,
-    paddingBottom: 14,
+    paddingBottom: 12,
     backgroundColor: Colors.background,
   },
   logo: {
-    width: 42,
-    height: 42,
+    width: 40,
+    height: 40,
   },
   text: {
     flex: 1,
     gap: 4,
   },
   title: {
-    fontFamily: Typography.extraBold,
+    fontFamily: Typography.semiBold,
     fontSize: 22,
     color: Colors.textPrimary,
   },

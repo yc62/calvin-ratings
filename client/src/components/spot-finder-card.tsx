@@ -83,10 +83,7 @@ export function SpotFinderCard({
   return (
     <View style={styles.card}>
       <View style={styles.header}>
-        <View style={styles.headerTitle}>
-          <Ionicons name="sparkles" size={14} color={Colors.goldSoft} />
-          <Text style={styles.headerText}>Spot Finder · Live campus data</Text>
-        </View>
+        <Text style={styles.headerText}>Spot Finder</Text>
         {response && !thinking ? (
           <PressableScale onPress={onDismiss} hitSlop={8} accessibilityLabel="Dismiss recommendation">
             <Ionicons name="close" size={18} color={Colors.goldSoft} />
@@ -114,7 +111,7 @@ export function SpotFinderCard({
                 <Ionicons name="business-outline" size={16} color={Colors.maroon} />
                 <Text style={styles.buildingName}>{group.name}</Text>
                 {group.rating !== undefined ? (
-                  <View style={styles.ratingPill}>
+                  <View style={styles.ratingRow}>
                     <Ionicons name="star" size={11} color={Colors.gold} />
                     <Text style={styles.ratingText}>{group.rating.toFixed(1)}</Text>
                   </View>
@@ -185,24 +182,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: Colors.maroon,
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-  },
-  headerTitle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
   },
   headerText: {
     fontFamily: Typography.semiBold,
-    fontSize: 11,
-    color: Colors.goldSoft,
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
+    fontSize: 14,
+    color: Colors.white,
   },
   body: {
-    padding: 14,
-    gap: 10,
+    padding: 16,
+    gap: 12,
   },
   thinkingRow: {
     flexDirection: 'row',
@@ -234,20 +224,14 @@ const styles = StyleSheet.create({
   },
   buildingName: {
     flex: 1,
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 16,
     color: Colors.textPrimary,
   },
-  ratingPill: {
+  ratingRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 3,
-    backgroundColor: Colors.surface,
-    borderRadius: 999,
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    gap: 4,
   },
   ratingText: {
     fontFamily: Typography.semiBold,
@@ -256,12 +240,9 @@ const styles = StyleSheet.create({
   },
   spot: {
     gap: 4,
-    paddingLeft: 10,
-    borderLeftWidth: 3,
-    borderLeftColor: Colors.goldSoft,
   },
   spotName: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 14,
     color: Colors.maroon,
   },
@@ -280,7 +261,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: Typography.medium,
     fontSize: 12,
-    color: Colors.textMuted,
+    color: Colors.textSecondary,
   },
   detail: {
     flex: 1,
@@ -295,10 +276,10 @@ const styles = StyleSheet.create({
   },
   followUpPill: {
     paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 999,
+    paddingVertical: 8,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: Colors.maroon,
+    borderColor: Colors.border,
     backgroundColor: Colors.surface,
   },
   followUpText: {
@@ -308,7 +289,7 @@ const styles = StyleSheet.create({
   },
   note: {
     fontFamily: Typography.medium,
-    fontSize: 11,
-    color: Colors.textMuted,
+    fontSize: 12,
+    color: Colors.textSecondary,
   },
 });

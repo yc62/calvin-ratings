@@ -5,10 +5,10 @@ import { isLocationOpen } from '@/utils/hours';
 export type DiscoveryFilter = 'now-open' | 'quiet' | 'trending' | 'top-rated';
 
 export const DISCOVERY_FILTERS: { key: DiscoveryFilter; label: string }[] = [
-  { key: 'now-open', label: 'Now Open' },
-  { key: 'quiet', label: 'Quiet Spots' },
+  { key: 'now-open', label: 'Open' },
+  { key: 'quiet', label: 'Quiet' },
   { key: 'trending', label: 'Trending' },
-  { key: 'top-rated', label: 'Top Rated' },
+  { key: 'top-rated', label: 'Top rated' },
 ];
 
 /** A space is trending when it has community ratings within this window. */

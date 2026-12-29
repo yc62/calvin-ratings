@@ -22,9 +22,10 @@ interface LocationCardProps {
 }
 
 /**
- * A compact building card used in the home screen's "Popular On-Campus Today"
- * carousel and the Explore directory. Shows the building's image, name,
- * combined rating, and a capacity meter. The whole card is tappable.
+ * A compact building card used in the home screen's "Buildings on campus"
+ * carousel. Shows the building's image, name,
+ * combined rating, and a capacity meter, or "No ratings yet" when none
+ * of its spaces have been rated. The whole card is tappable.
  *
  * @param stats - The building's combined rating and crowd level (see summarizeBuilding).
  * @param name - The building's name.
@@ -37,6 +38,9 @@ interface LocationCardProps {
  */
 export function LocationCard({ stats, name, subtitle, image, width = 220, onPress, openStatus }: LocationCardProps) {
   const imageSource = image ?? { uri: `https://placehold.co/400x200?text=${encodeURIComponent(name)}` };
+
+  // Unrated buildings report 0 stars and 0% busy, which isn't real data.
+  const isRated = stats.overallRating > 0;
 
   return (
     // Slight opacity dim while pressed gives tactile feedback.
@@ -59,13 +63,22 @@ export function LocationCard({ stats, name, subtitle, image, width = 220, onPres
           <Text style={styles.name} numberOfLines={1}>
             {name}
           </Text>
-          <View style={styles.ratingRow}>
-            <Ionicons name="star" size={12} color={Colors.gold} />
-            <Text style={styles.ratingText}>{stats.overallRating.toFixed(1)}</Text>
-          </View>
+          {isRated ? (
+            <View style={styles.ratingRow}>
+              <Ionicons name="star" size={12} color={Colors.gold} />
+              <Text style={styles.ratingText}>{stats.overallRating.toFixed(1)}</Text>
+            </View>
+          ) : null}
         </View>
         {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-        <CapacityMeter capacity={stats.crowdRating} />
+        {isRated ? (
+          <CapacityMeter capacity={stats.crowdRating} />
+        ) : (
+          <View style={styles.unrated}>
+            <CapacityMeter capacity={0} showLabel={false} />
+            <Text style={styles.subtitle}>No ratings yet</Text>
+          </View>
+        )}
       </View>
     </PressableScale>
   );
@@ -73,7 +86,7 @@ export function LocationCard({ stats, name, subtitle, image, width = 220, onPres
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 18,
+    borderRadius: 16,
     backgroundColor: Colors.surface,
     overflow: 'hidden',
     borderWidth: 1,
@@ -89,7 +102,7 @@ const styles = StyleSheet.create({
   },
   body: {
     padding: 12,
-    gap: 6,
+    gap: 8,
   },
   statusTag: {
     position: 'absolute',
@@ -104,29 +117,28 @@ const styles = StyleSheet.create({
   },
   name: {
     flex: 1,
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 15,
     color: Colors.textPrimary,
   },
   ratingRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 3,
+    gap: 4,
   },
   ratingText: {
     fontFamily: Typography.semiBold,
     fontSize: 12,
+    fontVariant: ['tabular-nums'],
     color: Colors.textPrimary,
   },
   subtitle: {
-    marginTop: -2,
     fontFamily: Typography.medium,
     fontSize: 12,
     color: Colors.textSecondary,
   },
-  hours: {
-    fontFamily: Typography.medium,
-    fontSize: 12,
-    color: Colors.textSecondary,
+  unrated: {
+    // Matches the gap between CapacityMeter's bar and its labels.
+    gap: 6,
   },
 });

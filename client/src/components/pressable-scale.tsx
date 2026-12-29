@@ -21,7 +21,7 @@ interface PressableScaleProps extends Omit<PressableProps, 'style'> {
 }
 
 /**
- * A Pressable that shrinks a little while held and springs back on release,
+ * A Pressable that shrinks a little while held and settles back on release,
  * so taps feel physical instead of static. Use it in place of Pressable for
  * buttons, cards and links; keep plain Pressable for full-screen backdrops.
  *
@@ -45,7 +45,7 @@ export function PressableScale({
     Animated.spring(scale, {
       toValue,
       speed: 40,
-      bounciness: 6,
+      bounciness: 0,
       // The native driver is not available on the web.
       useNativeDriver: Platform.OS !== 'web',
     }).start();

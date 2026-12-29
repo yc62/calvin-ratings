@@ -35,7 +35,7 @@ describe('TutorialSheet', () => {
   it('covers the things testers struggled to find', () => {
     const bodies = TUTORIAL_STEPS.map((step) => step.body).join('\n');
 
-    expect(bodies).toContain('Live Activity Feed');
+    expect(bodies).toContain('Live activity feed');
     expect(bodies).toContain('Tap +');
     expect(bodies).toContain('suggest a new space');
   });

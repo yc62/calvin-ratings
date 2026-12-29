@@ -142,7 +142,6 @@ export function HomeScreen() {
     setAgentThinking(false);
   };
 
-  const firstName = account?.firstName;
   // The ? button's walkthrough of the app.
   const [tutorialOpen, setTutorialOpen] = useState(false);
 
@@ -153,8 +152,8 @@ export function HomeScreen() {
         contentContainerStyle={styles.scrollContent}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.maroon} />}>
         <AppHeader
-          title={firstName ? `Hi, ${firstName} 👋` : 'Hi there 👋'}
-          subtitle="Calvin University"
+          title="Calvin Ratings"
+          subtitle="Find the right spot on campus"
           rightAccessory={
             <PressableScale
               onPress={() => setTutorialOpen(true)}
@@ -162,7 +161,7 @@ export function HomeScreen() {
               style={styles.helpButton}
               accessibilityRole="button"
               accessibilityLabel="How to use Calvin Ratings">
-              <Ionicons name="help" size={20} color={Colors.maroon} />
+              <Ionicons name="help" size={18} color={Colors.textSecondary} />
             </PressableScale>
           }
         />
@@ -172,17 +171,26 @@ export function HomeScreen() {
             value={search}
             onChangeText={setSearch}
             onSubmit={() => askCalvin()}
-            placeholder={agentResponse ? 'Refine: "something quieter"' : 'Ask: "quiet study spot near the library"'}
+            placeholder={agentResponse ? 'Refine, like "something quieter"' : 'Ask for a quiet spot near the library'}
           />
           {!agentThinking && !agentResponse ? (
-            // Example questions in one row that scrolls sideways.
+            // Example questions in one row that scrolls sideways. Plain text, so
+            // they don't look like the filter chips further down.
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              style={styles.starterScroll}
+              style={styles.edgeToEdge}
               contentContainerStyle={styles.starterRow}>
               {STARTER_PROMPTS.map((prompt) => (
-                <Chip key={prompt} label={prompt} icon="sparkles-outline" onPress={() => askCalvin(prompt)} />
+                <PressableScale
+                  key={prompt}
+                  onPress={() => askCalvin(prompt)}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel={prompt}
+                  style={styles.starter}>
+                  <Text style={styles.starterText}>{prompt}</Text>
+                </PressableScale>
               ))}
             </ScrollView>
           ) : null}
@@ -197,19 +205,6 @@ export function HomeScreen() {
               onOpenBuilding={(locationId) => router.push(`/location/${locationId}` as never)}
             />
           ) : null}
-          <View style={styles.filterRow}>
-            {DISCOVERY_FILTERS.map((filter) => (
-              <Chip
-                key={filter.key}
-                label={filter.label}
-                selected={activeFilters.includes(filter.key)}
-                onPress={() => toggleFilter(filter.key)}
-              />
-            ))}
-            {activeFilters.length > 0 ? (
-              <Chip label="Clear" icon="close" onPress={() => setActiveFilters([])} />
-            ) : null}
-          </View>
         </View>
 
         <View style={styles.section}>
@@ -226,8 +221,23 @@ export function HomeScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Popular On-Campus Today</Text>
+          <Text style={styles.sectionTitle}>Buildings on campus</Text>
+          {/* The filters sit right above the cards they filter. */}
+          <View style={styles.filterRow}>
+            {DISCOVERY_FILTERS.map((filter) => (
+              <Chip
+                key={filter.key}
+                label={filter.label}
+                selected={activeFilters.includes(filter.key)}
+                onPress={() => toggleFilter(filter.key)}
+              />
+            ))}
+            {activeFilters.length > 0 ? (
+              <Chip label="Clear" icon="close" onPress={() => setActiveFilters([])} />
+            ) : null}
+          </View>
           <FlatList
+            style={styles.edgeToEdge}
             data={buildings}
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -251,16 +261,15 @@ export function HomeScreen() {
 
         <View style={styles.section}>
           <View style={styles.feedHeading}>
-            <Text style={styles.sectionTitle}>Live Activity Feed</Text>
-            <Text style={styles.feedCaption}>
-              The latest ratings from other students: how busy and how loud each space is right now.
-            </Text>
+            <Text style={styles.sectionTitle}>Live activity feed</Text>
+            <Text style={styles.feedCaption}>How busy and how loud other students found each space</Text>
           </View>
           <View style={styles.feedCard}>
-            {feed.map((item) => (
+            {feed.map((item, index) => (
               <ActivityFeedRow
                 key={item.id}
                 item={item}
+                isLast={index === feed.length - 1}
                 onPress={item.ratingId !== undefined ? () => setOpenRatingId(item.ratingId ?? null) : undefined}
               />
             ))}
@@ -308,7 +317,7 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingHorizontal: 20,
-    marginTop: 18,
+    marginTop: 24,
     gap: 12,
   },
   filterRow: {
@@ -322,24 +331,33 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     paddingVertical: 12,
   },
-  starterScroll: {
+  // Lets a sideways-scrolling row run to the screen's edges.
+  edgeToEdge: {
     marginHorizontal: -20,
   },
   starterRow: {
-    gap: 8,
+    gap: 20,
     paddingHorizontal: 20,
   },
+  starter: {
+    paddingVertical: 4,
+  },
+  starterText: {
+    fontFamily: Typography.medium,
+    fontSize: 13,
+    color: Colors.maroon,
+  },
   sectionTitle: {
-    fontFamily: Typography.bold,
-    fontSize: 16,
+    fontFamily: Typography.semiBold,
+    fontSize: 18,
     color: Colors.textPrimary,
   },
   carousel: {
     gap: 12,
-    paddingRight: 8,
+    paddingHorizontal: 20,
   },
   feedHeading: {
-    gap: 2,
+    gap: 4,
   },
   feedCaption: {
     fontFamily: Typography.medium,
@@ -347,19 +365,20 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
   },
   helpButton: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    width: 36,
+    height: 36,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1.5,
-    borderColor: Colors.maroon,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
   },
   feedCard: {
     backgroundColor: Colors.surface,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.border,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
   },
 });

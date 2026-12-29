@@ -11,7 +11,7 @@ interface OpenStatusBadgeProps {
 }
 
 /**
- * A small pill saying whether a building is open: green when open, grey when
+ * A small tag saying whether a building is open: green when open, grey when
  * closed. The full form adds when that changes ("Open · closes 1:00 AM").
  * Nothing is shown when the building's hours are unknown.
  */
@@ -35,10 +35,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    gap: 5,
+    gap: 4,
     paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 999,
+    paddingVertical: 4,
+    borderRadius: 6,
   },
   openBadge: {
     backgroundColor: '#E7F3EC',
