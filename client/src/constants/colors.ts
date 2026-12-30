@@ -8,7 +8,7 @@ export const Colors = {
   goldSoft: '#F1D6A0',
   background: '#FAF8F5',
   surface: '#FFFFFF',
-  surfaceAlt: '#F3F4F6',
+  surfaceAlt: '#F3EFE8',
   border: '#E7E2D9',
   textPrimary: '#241A1A',
   textSecondary: '#6B6560',

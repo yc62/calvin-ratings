@@ -67,7 +67,7 @@ export function RatingHistoryRow({ rating, name, onVote, onOpenComments, onDelet
             accessibilityRole="button"
             accessibilityLabel={`Edit rating for ${name}`}
             style={styles.editButton}>
-            <Ionicons name="create-outline" size={18} color={Colors.maroon} />
+            <Ionicons name="create-outline" size={18} color={Colors.textSecondary} />
           </PressableScale>
         ) : null}
         {/* Delete button, only shown on the user's own ratings; hitSlop enlarges its tap target. */}
@@ -77,7 +77,7 @@ export function RatingHistoryRow({ rating, name, onVote, onOpenComments, onDelet
             hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel={`Delete rating for ${name}`}>
-            <Ionicons name="trash-outline" size={18} color={Colors.danger} />
+            <Ionicons name="trash-outline" size={18} color={Colors.textSecondary} />
           </PressableScale>
         ) : null}
       </View>
@@ -125,7 +125,7 @@ export function RatingHistoryRow({ rating, name, onVote, onOpenComments, onDelet
             onPress={onOpenComments}
             accessibilityRole="button"
             accessibilityLabel={`Comments on the rating for ${name}, ${rating.numComments ?? 0}`}>
-            <Ionicons name="chatbubble-outline" size={14} color={Colors.maroon} />
+            <Ionicons name="chatbubble-outline" size={14} color={Colors.textSecondary} />
             <Text style={styles.commentsText}>{`${rating.numComments ?? 0}`}</Text>
           </PressableScale>
         ) : null}
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.border,
-    padding: 14,
+    padding: 16,
     gap: 8,
   },
   headerRow: {
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   },
   editButton: {
     marginLeft: 'auto',
-    marginRight: 14,
+    marginRight: 16,
   },
   anonymousTag: {
     flexDirection: 'row',
@@ -159,12 +159,12 @@ const styles = StyleSheet.create({
   },
   anonymousText: {
     fontFamily: Typography.medium,
-    fontSize: 11,
+    fontSize: 12,
     color: Colors.textSecondary,
   },
   location: {
     flex: 1,
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 15,
     color: Colors.textPrimary,
   },
@@ -179,27 +179,28 @@ const styles = StyleSheet.create({
   },
   meta: {
     fontFamily: Typography.medium,
-    fontSize: 11,
-    color: Colors.textMuted,
+    fontSize: 12,
+    color: Colors.textSecondary,
   },
   footer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginTop: 2,
+    marginTop: 4,
   },
   commentsButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 4,
     backgroundColor: Colors.surfaceAlt,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 999,
+    borderRadius: 8,
   },
   commentsText: {
     fontFamily: Typography.semiBold,
     fontSize: 12,
-    color: Colors.maroon,
+    fontVariant: ['tabular-nums'],
+    color: Colors.textPrimary,
   },
 });

@@ -1,4 +1,4 @@
-import { useState, type ComponentProps } from 'react';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -60,7 +60,7 @@ export function RatingForm({
   initialSpaceId,
   defaultAnonymous,
   onSubmit,
-  submitLabel = 'Submit Rating',
+  submitLabel = 'Submit rating',
   editing,
 }: RatingFormProps) {
   const { spaces, settings } = useAppData();
@@ -97,6 +97,9 @@ export function RatingForm({
   // derived from the selected space, so the two pickers can never disagree.
   const buildingIds = [...new Set(spaces.map((space) => space.locationId))];
   const buildingSpaces = spaces.filter((space) => space.locationId === selectedSpace.locationId);
+
+  // The building is picked just above, so its name isn't repeated.
+  const spaceLabel = (name: string) => (selectedLocation ? shortSpaceName(name, selectedLocation.name) : name);
 
   const togglePicker = (picker: 'building' | 'space') =>
     setOpenPicker((current) => (current === picker ? null : picker));
@@ -154,11 +157,10 @@ export function RatingForm({
     <View style={styles.container}>
       {editing ? (
         <>
-          <Text style={styles.label}>Space</Text>
+          <Text style={[styles.label, styles.firstLabel]}>Space</Text>
           <View
             style={styles.fixedSpace}
             accessibilityLabel={`Space: ${selectedSpace.name}, ${selectedLocation?.name ?? ''}`}>
-            <Ionicons name="location-outline" size={18} color={Colors.maroon} />
             <View style={styles.fixedSpaceText}>
               <Text style={styles.pickerText}>
                 {selectedLocation
@@ -171,9 +173,8 @@ export function RatingForm({
         </>
       ) : (
         <>
-          <Text style={styles.label}>Building</Text>
+          <Text style={[styles.label, styles.firstLabel]}>Building</Text>
           <PickerField
-            icon="business-outline"
             accessibilityLabel={`Building: ${selectedLocation?.name ?? `Location ${selectedSpace.locationId}`}`}
             value={selectedLocation?.name ?? `Location ${selectedSpace.locationId}`}
             open={openPicker === 'building'}
@@ -192,14 +193,13 @@ export function RatingForm({
 
           <Text style={styles.label}>Floor or area</Text>
           <PickerField
-            icon="layers-outline"
             accessibilityLabel={`Floor or area: ${selectedSpace.name}`}
-            value={selectedSpace.name}
+            value={spaceLabel(selectedSpace.name)}
             open={openPicker === 'space'}
             onToggle={() => togglePicker('space')}
             options={buildingSpaces.map((space) => ({
               key: space.id,
-              label: space.name,
+              label: spaceLabel(space.name),
               accessibilityLabel: `Choose space ${space.name}`,
               selected: space.id === selectedSpace.id,
             }))}
@@ -211,13 +211,13 @@ export function RatingForm({
         </>
       )}
 
-      <Text style={styles.label}>Overall Rating</Text>
+      <Text style={styles.label}>Overall rating</Text>
       <StarRating value={stars} onChange={setStars} size={28} />
 
-      <Text style={styles.label}>Crowd Rating</Text>
+      <Text style={styles.label}>Crowd rating</Text>
       <CapacitySlider value={capacity} onChange={setCapacity} />
 
-      <Text style={styles.label}>Noise Level</Text>
+      <Text style={styles.label}>Noise level</Text>
       <View style={styles.chipRow}>
         {NOISE_LEVELS.map((level) => (
           <Chip key={level} label={NoiseLabels[level]} selected={noise === level} onPress={() => setNoise(level)} />
@@ -235,7 +235,6 @@ export function RatingForm({
           <View style={styles.chipRow}>
             <Chip
               label={postedAt ? `When posted (${formatClockTime(postedAt)})` : 'Now'}
-              icon="flash-outline"
               selected={visitTime === null}
               onPress={() => {
                 setVisitTime(null);
@@ -244,7 +243,6 @@ export function RatingForm({
             />
             <Chip
               label={postedAt ? 'Earlier' : 'Earlier today'}
-              icon="time-outline"
               selected={visitTime !== null}
               onPress={() => chooseVisitTime({})}
             />
@@ -337,7 +335,6 @@ interface PickerOption {
 }
 
 interface PickerFieldProps {
-  icon: ComponentProps<typeof Ionicons>['name'];
   accessibilityLabel: string;
   value: string;
   open: boolean;
@@ -348,7 +345,7 @@ interface PickerFieldProps {
 
 // A tappable field showing the current choice; tapping it expands a list of
 // options below it, with a checkmark on the selected one.
-function PickerField({ icon, accessibilityLabel, value, open, onToggle, options, onSelect }: PickerFieldProps) {
+function PickerField({ accessibilityLabel, value, open, onToggle, options, onSelect }: PickerFieldProps) {
   return (
     <>
       <PressableScale
@@ -357,18 +354,15 @@ function PickerField({ icon, accessibilityLabel, value, open, onToggle, options,
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel}
         accessibilityState={{ expanded: open }}>
-        <View style={styles.pickerLeft}>
-          <Ionicons name={icon} size={16} color={Colors.maroon} />
-          <Text style={styles.pickerText}>{value}</Text>
-        </View>
+        <Text style={styles.pickerText}>{value}</Text>
         <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={Colors.textSecondary} />
       </PressableScale>
       {open ? (
         <View style={styles.pickerList}>
-          {options.map((option) => (
+          {options.map((option, index) => (
             <PressableScale
               key={option.key}
-              style={styles.pickerOption}
+              style={[styles.pickerOption, index > 0 && styles.pickerOptionDivider]}
               onPress={() => onSelect(option.key)}
               accessibilityRole="button"
               accessibilityLabel={option.accessibilityLabel}
@@ -403,28 +397,30 @@ const styles = StyleSheet.create({
     fontFamily: Typography.semiBold,
     fontSize: 13,
     color: Colors.textPrimary,
-    marginTop: 14,
-    marginBottom: 6,
+    marginTop: 12,
+  },
+  firstLabel: {
+    marginTop: 0,
   },
   picker: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: 12,
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 12,
     backgroundColor: Colors.surfaceAlt,
   },
   fixedSpace: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: 12,
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 12,
     backgroundColor: Colors.surfaceAlt,
   },
@@ -442,18 +438,13 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.textSecondary,
   },
-  pickerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
   pickerText: {
+    flexShrink: 1,
     fontFamily: Typography.semiBold,
     fontSize: 14,
     color: Colors.textPrimary,
   },
   pickerList: {
-    marginTop: 6,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -463,11 +454,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 12,
     backgroundColor: Colors.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+  },
+  pickerOptionDivider: {
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
   },
   pickerOptionText: {
     fontFamily: Typography.medium,
@@ -482,11 +475,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    marginTop: 14,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-    backgroundColor: Colors.surfaceAlt,
+    marginTop: 16,
   },
   anonymousText: {
     flex: 1,
@@ -500,7 +489,7 @@ const styles = StyleSheet.create({
     fontFamily: Typography.medium,
     fontSize: 12,
     color: Colors.textSecondary,
-    marginTop: 1,
+    marginTop: 4,
   },
   chipRow: {
     flexDirection: 'row',
@@ -508,7 +497,6 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   timePicker: {
-    marginTop: 10,
     padding: 12,
     gap: 8,
     borderWidth: 1,
@@ -527,7 +515,6 @@ const styles = StyleSheet.create({
     color: Colors.maroon,
   },
   timeError: {
-    marginTop: 8,
     fontFamily: Typography.medium,
     fontSize: 12,
     color: Colors.danger,
@@ -540,22 +527,22 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 12,
     padding: 12,
-    minHeight: 70,
+    minHeight: 72,
     textAlignVertical: 'top',
     fontFamily: Typography.medium,
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textPrimary,
     backgroundColor: Colors.surfaceAlt,
   },
   submitButton: {
-    marginTop: 18,
+    marginTop: 16,
     backgroundColor: Colors.maroon,
-    borderRadius: 14,
-    paddingVertical: 14,
+    borderRadius: 12,
+    paddingVertical: 16,
     alignItems: 'center',
   },
   submitText: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 15,
     color: Colors.white,
   },

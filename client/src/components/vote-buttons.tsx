@@ -20,7 +20,7 @@ interface VoteButtonsProps {
 }
 
 /**
- * 👍 12  👎 2: like and dislike buttons with their counts. Tapping your vote
+ * Like and dislike buttons with their counts. Tapping your vote
  * again removes it; tapping the other one switches it.
  */
 export function VoteButtons({ likes, dislikes, myVote = 0, onVote, subject, compact }: VoteButtonsProps) {
@@ -47,7 +47,7 @@ export function VoteButtons({ likes, dislikes, myVote = 0, onVote, subject, comp
         <Ionicons
           name={icon}
           size={compact ? 12 : 14}
-          color={selected ? Colors.white : liked ? Colors.maroon : Colors.textSecondary}
+          color={selected ? Colors.white : Colors.textSecondary}
         />
         <Text style={[styles.count, compact && styles.countCompact, selected && styles.countSelected]}>{count}</Text>
       </PressableScale>
@@ -70,14 +70,14 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 4,
     backgroundColor: Colors.surfaceAlt,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 999,
+    borderRadius: 8,
   },
   compact: {
-    paddingHorizontal: 9,
+    paddingHorizontal: 8,
     paddingVertical: 4,
   },
   liked: {
@@ -89,6 +89,7 @@ const styles = StyleSheet.create({
   count: {
     fontFamily: Typography.semiBold,
     fontSize: 12,
+    fontVariant: ['tabular-nums'],
     color: Colors.textPrimary,
   },
   countCompact: {

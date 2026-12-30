@@ -43,6 +43,28 @@ describe('buildExploreGroups', () => {
     ]);
   });
 
+  test('least busy lists unrated spaces after rated ones, since their 0% is not real', () => {
+    const unratedHekman = space(5, 2, 'Unrated Room', { crowdRating: 0 });
+    const unratedNorth = space(6, 7, 'North Lounge', { crowdRating: 0 });
+    const reallyEmpty = space(7, 5, 'Back Booth', { crowdRating: 0 });
+    const north = { id: 7, name: 'North Hall' } as Location;
+
+    const groups = buildExploreGroups(
+      [unratedNorth, unratedHekman, quietFloor, mainFloor, peets, reallyEmpty],
+      [north, hekman, johnnys],
+      [...ratings, rate(7, 7, 4)],
+      NO_EXPLORE_FILTERS,
+      'least-busy',
+      noon,
+    );
+
+    expect(names(groups)).toEqual([
+      ["Johnny's", ['Back Booth', "Peet's Seating"]],
+      ['Hekman Library', ['4th Floor Quiet Study', 'Main Floor Tables', 'Unrated Room']],
+      ['North Hall', ['North Lounge']],
+    ]);
+  });
+
   test('adds each space its star average and review count', () => {
     const [hekmanGroup] = buildExploreGroups(spaces, locations, ratings, NO_EXPLORE_FILTERS, 'least-busy', noon);
 

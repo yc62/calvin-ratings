@@ -1,9 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Colors } from '@/constants/colors';
 import { Typography } from '@/constants/typography';
-import { getKnightTier } from '@/utils/format';
+import { getKnightTier, ratingsToNextTier } from '@/utils/format';
 
 interface ImpactScoreCardProps {
   ratingsCount: number;
@@ -21,25 +20,17 @@ interface ImpactScoreCardProps {
 export function ImpactScoreCard({ ratingsCount, helpfulVotes }: ImpactScoreCardProps) {
   // Tier and progress toward the next tier, based on rating count.
   const tier = getKnightTier(ratingsCount);
+  const remaining = ratingsToNextTier(ratingsCount);
 
   return (
     <View style={styles.card}>
-      <View style={styles.topRow}>
-        <View style={styles.badgeWrap}>
-          <Ionicons name="shield-checkmark" size={26} color={Colors.gold} />
-        </View>
-        <View style={styles.tierWrap}>
-          <Text style={styles.tierLabel}>{tier.label} Rater</Text>
-          {/* Show progress to the next tier, or a "maxed out" message at
-              the top tier (where there is no next tier). */}
-          {tier.next ? (
-            <Text style={styles.tierNext}>
-              {Math.round(tier.progress * 100)}% to {tier.next}
-            </Text>
-          ) : (
-            <Text style={styles.tierNext}>Top tier reached</Text>
-          )}
-        </View>
+      <View>
+        <Text style={styles.tierLabel}>{tier.label} rater</Text>
+        {/* What the next tier takes, or a "maxed out" message at the top tier
+            (where there is no next tier). */}
+        <Text style={styles.tierNext}>
+          {tier.next ? `${remaining} more ${remaining === 1 ? 'rating' : 'ratings'} to ${tier.next}` : 'Top tier reached'}
+        </Text>
       </View>
 
       {/* Progress bar width matches the tier progress percentage. */}
@@ -50,12 +41,12 @@ export function ImpactScoreCard({ ratingsCount, helpfulVotes }: ImpactScoreCardP
       <View style={styles.statsRow}>
         <View style={styles.statBlock}>
           <Text style={styles.statValue}>{ratingsCount}</Text>
-          <Text style={styles.statLabel}>Ratings Submitted</Text>
+          <Text style={styles.statLabel}>Ratings submitted</Text>
         </View>
         <View style={styles.statDivider} />
         <View style={styles.statBlock}>
           <Text style={styles.statValue}>{helpfulVotes}</Text>
-          <Text style={styles.statLabel}>Helpful Votes</Text>
+          <Text style={styles.statLabel}>Helpful votes</Text>
         </View>
       </View>
     </View>
@@ -65,28 +56,12 @@ export function ImpactScoreCard({ ratingsCount, helpfulVotes }: ImpactScoreCardP
 const styles = StyleSheet.create({
   card: {
     backgroundColor: Colors.maroon,
-    borderRadius: 20,
-    padding: 18,
+    borderRadius: 16,
+    padding: 16,
     gap: 16,
   },
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  badgeWrap: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: Colors.maroonSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tierWrap: {
-    flex: 1,
-  },
   tierLabel: {
-    fontFamily: Typography.extraBold,
+    fontFamily: Typography.semiBold,
     fontSize: 18,
     color: Colors.white,
   },
@@ -94,10 +69,10 @@ const styles = StyleSheet.create({
     fontFamily: Typography.medium,
     fontSize: 12,
     color: Colors.goldSoft,
-    marginTop: 2,
+    marginTop: 4,
   },
   progressTrack: {
-    height: 6,
+    height: 8,
     borderRadius: 999,
     backgroundColor: Colors.maroonSoft,
     overflow: 'hidden',
@@ -121,8 +96,9 @@ const styles = StyleSheet.create({
     marginHorizontal: 12,
   },
   statValue: {
-    fontFamily: Typography.extraBold,
-    fontSize: 22,
+    fontFamily: Typography.semiBold,
+    fontSize: 24,
+    fontVariant: ['tabular-nums'],
     color: Colors.white,
   },
   statLabel: {

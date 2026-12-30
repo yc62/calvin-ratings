@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Chip } from '@/components/chip';
@@ -56,7 +55,7 @@ export function SuggestionPreviewList({
     <View style={styles.container}>
       <View style={styles.heading}>
         <View style={styles.headingText}>
-          <Text style={styles.title}>New Spot Suggestions</Text>
+          <Text style={styles.title}>New spot suggestions</Text>
           <Text style={styles.caption}>Places students want added. Vote on the ones you know.</Text>
         </View>
         <PressableScale
@@ -69,7 +68,7 @@ export function SuggestionPreviewList({
       </View>
 
       {newest.length === 0 ? (
-        <Text style={styles.empty}>No suggestions yet. Suggest a spot from the Suggestions tab.</Text>
+        <Text style={styles.empty}>No suggestions yet. Tap + to suggest a spot.</Text>
       ) : (
         newest.map((suggestion) => {
           const building = locations.find((location) => location.id === suggestion.locationId)?.name;
@@ -81,7 +80,6 @@ export function SuggestionPreviewList({
           return (
             <View key={suggestion.id} style={styles.card} testID={`home-suggestion-${suggestion.id}`}>
               <View style={styles.cardHeader}>
-                <Ionicons name="bulb-outline" size={16} color={Colors.gold} />
                 <Text style={styles.name}>{suggestion.name}</Text>
                 <View style={styles.status}>
                   <Text style={styles.statusText}>{STATUS_LABELS[suggestion.status]}</Text>
@@ -96,7 +94,7 @@ export function SuggestionPreviewList({
                 </Text>
               ) : null}
               {isOwn ? (
-                <Text style={styles.meta}>You suggested this.</Text>
+                <Text style={styles.meta}>You suggested this</Text>
               ) : account ? (
                 <View style={styles.votes}>
                   <Chip
@@ -123,7 +121,7 @@ export function SuggestionPreviewList({
 
 const styles = StyleSheet.create({
   container: {
-    gap: 10,
+    gap: 12,
   },
   heading: {
     flexDirection: 'row',
@@ -133,11 +131,11 @@ const styles = StyleSheet.create({
   },
   headingText: {
     flex: 1,
-    gap: 2,
+    gap: 4,
   },
   title: {
-    fontFamily: Typography.bold,
-    fontSize: 16,
+    fontFamily: Typography.semiBold,
+    fontSize: 18,
     color: Colors.textPrimary,
   },
   caption: {
@@ -157,33 +155,33 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: Colors.surface,
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.border,
-    padding: 14,
-    gap: 6,
+    padding: 16,
+    gap: 8,
   },
   cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
   },
   name: {
     flex: 1,
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 15,
     color: Colors.textPrimary,
   },
   status: {
-    backgroundColor: Colors.goldSoft,
-    borderRadius: 999,
+    backgroundColor: Colors.surfaceAlt,
+    borderRadius: 4,
     paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingVertical: 4,
   },
   statusText: {
     fontFamily: Typography.semiBold,
     fontSize: 11,
-    color: Colors.maroonDark,
+    color: Colors.textSecondary,
   },
   meta: {
     fontFamily: Typography.medium,

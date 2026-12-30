@@ -25,13 +25,13 @@ export function AddActionSheet({ visible, onClose, onRate, onSuggest }: AddActio
         <AddOption
           icon="star-outline"
           title="Rate a space"
-          subtitle="Share how busy, loud and comfortable a space is right now."
+          subtitle="How busy, loud and comfortable it is right now"
           onPress={onRate}
         />
         <AddOption
           icon="add-circle-outline"
           title="Suggest a new space"
-          subtitle="Don't see your spot? Suggest it for other students to vote on."
+          subtitle="Not listed? Suggest it for other students to vote on"
           onPress={onSuggest}
         />
       </View>
@@ -54,9 +54,7 @@ function AddOption({ icon, title, subtitle, onPress }: AddOptionProps) {
       accessibilityLabel={title}
       accessibilityHint={subtitle}
       style={({ pressed }) => [styles.option, pressed && styles.optionPressed]}>
-      <View style={styles.iconCircle}>
-        <Ionicons name={icon} size={22} color={Colors.maroon} />
-      </View>
+      <Ionicons name={icon} size={20} color={Colors.textSecondary} />
       <View style={styles.copy}>
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.subtitle}>{subtitle}</Text>
@@ -75,7 +73,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    padding: 14,
+    padding: 16,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -84,20 +82,12 @@ const styles = StyleSheet.create({
   optionPressed: {
     backgroundColor: Colors.surfaceAlt,
   },
-  iconCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: Colors.surfaceAlt,
-  },
   copy: {
     flex: 1,
-    gap: 2,
+    gap: 4,
   },
   title: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 15,
     color: Colors.textPrimary,
   },

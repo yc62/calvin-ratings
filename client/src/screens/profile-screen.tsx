@@ -17,6 +17,7 @@ import { Colors } from '@/constants/colors';
 import { Typography } from '@/constants/typography';
 import { useAppData } from '@/context/app-context';
 import { confirmAction } from '@/utils/confirm';
+import { shortSpaceName } from '@/utils/explore';
 import { groupFavoritesByBuilding } from '@/utils/favorites';
 import { formatDate } from '@/utils/format';
 import { isOwnRating } from '@/utils/ratings';
@@ -33,7 +34,6 @@ export function ProfileScreen() {
     logOut,
     requestAccountDeletion,
     cancelAccountDeletion,
-    finalizeAccountDeletion,
     favorites,
     removeFavorite,
     settings,
@@ -96,7 +96,7 @@ export function ProfileScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        <AppHeader title="Profile" subtitle="Manage your account & preferences" />
+        <AppHeader title="Profile" subtitle="Your ratings, pins and settings" />
 
         {account ? (
           <View style={styles.section}>
@@ -119,8 +119,7 @@ export function ProfileScreen() {
                 {formatDate(new Date(account.deletionScheduledFor).getTime())}. Your ratings will remain and show as
                 &quot;Anonymous user&quot;.
               </Text>
-              <ActionButton label="Keep My Account" variant="outline" onPress={cancelAccountDeletion} />
-              <ActionButton label="Demo: finish deletion now" variant="ghost" onPress={finalizeAccountDeletion} />
+              <ActionButton label="Keep my account" variant="outline" onPress={cancelAccountDeletion} />
             </View>
           </View>
         ) : null}
@@ -137,49 +136,55 @@ export function ProfileScreen() {
             />
             <SettingToggleRow
               icon="eye-off-outline"
-              title="Anonymous Mode"
+              title="Anonymous mode"
               subtitle="Ratings you submit while on show as Anonymous user"
               value={settings.anonymousMode}
               onValueChange={() => toggleSetting('anonymousMode')}
             />
             <SettingToggleRow
               icon="notifications-outline"
-              title="Capacity Push Alerts"
+              title="Capacity alerts"
               subtitle="Get notified when your favorite spots open up"
               value={settings.capacityAlerts}
               onValueChange={() => toggleSetting('capacityAlerts')}
+              isLast
             />
           </View>
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Pinned Favorite Spots</Text>
+          <Text style={styles.sectionTitle}>Pinned spots</Text>
           <View style={styles.card}>
-            {favoriteBuildings.map(({ location, spaces: pinned }) => (
-              <View key={location?.id ?? 'other'} style={styles.buildingGroup}>
+            {favoriteBuildings.map(({ location, spaces: pinned }, index) => (
+              <View key={location?.id ?? 'other'} style={[styles.buildingGroup, index > 0 && styles.buildingDivider]}>
                 <PressableScale
                   onPress={location ? () => router.push(`/location/${location.id}` as never) : undefined}
                   disabled={!location}
                   accessibilityRole={location ? 'button' : undefined}
                   style={styles.buildingHeading}>
-                  <Ionicons name="business-outline" size={16} color={Colors.maroon} />
+                  <Ionicons name="business-outline" size={18} color={Colors.textSecondary} />
                   <Text style={styles.buildingName}>{location?.name ?? 'Other places'}</Text>
                   {location ? <Ionicons name="chevron-forward" size={16} color={Colors.textMuted} /> : null}
                 </PressableScale>
                 {pinned.map((space) => (
-                  <FavoriteSpotRow key={space.id} name={space.name} onRemove={() => removeFavorite(space.id)} />
+                  <FavoriteSpotRow
+                    key={space.id}
+                    // The building is the heading, so don't repeat it in each row.
+                    name={shortSpaceName(space.name, location?.name)}
+                    onRemove={() => removeFavorite(space.id)}
+                  />
                 ))}
               </View>
             ))}
             {favoriteBuildings.length === 0 ? (
-              <Text style={styles.emptyText}>Pin spots from a building page to see them here.</Text>
+              <Text style={styles.emptyText}>Pin spots from a building page to see them here</Text>
             ) : null}
           </View>
         </View>
 
         {account ? (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Your Rating History</Text>
+            <Text style={styles.sectionTitle}>Your rating history</Text>
             <View style={styles.historyList}>
               {myRatings.map((rating) => (
                 <RatingHistoryRow
@@ -201,7 +206,7 @@ export function ProfileScreen() {
 
         {account ? (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Your Suggestions</Text>
+            <Text style={styles.sectionTitle}>Your suggestions</Text>
             <View style={styles.historyList}>
               {mySuggestions.map((suggestion) => (
                 <SuggestionHistoryRow
@@ -219,9 +224,9 @@ export function ProfileScreen() {
         ) : null}
 
         <View style={styles.section}>
-          <ActionButton label="Log Out" variant="outline" icon="log-out-outline" onPress={logOut} />
+          <ActionButton label="Log out" variant="outline" icon="log-out-outline" onPress={logOut} />
           {account && !account.deletionScheduledFor ? (
-            <ActionButton label="Delete Account" variant="danger" icon="trash-outline" onPress={handleRequestDeletion} />
+            <ActionButton label="Delete account" variant="dangerGhost" onPress={handleRequestDeletion} />
           ) : null}
         </View>
       </ScrollView>
@@ -240,12 +245,12 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingHorizontal: 20,
-    marginTop: 18,
+    marginTop: 24,
     gap: 12,
   },
   sectionTitle: {
-    fontFamily: Typography.bold,
-    fontSize: 16,
+    fontFamily: Typography.semiBold,
+    fontSize: 18,
     color: Colors.textPrimary,
   },
   card: {
@@ -253,7 +258,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.border,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
   },
   deletionBanner: {
     backgroundColor: Colors.surface,
@@ -261,7 +266,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.danger,
     padding: 16,
-    gap: 10,
+    gap: 12,
   },
   deletionHeader: {
     flexDirection: 'row',
@@ -269,7 +274,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   deletionTitle: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 15,
     color: Colors.danger,
   },
@@ -286,7 +291,11 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   buildingGroup: {
-    paddingTop: 6,
+    paddingVertical: 8,
+  },
+  buildingDivider: {
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
   },
   buildingHeading: {
     flexDirection: 'row',
@@ -296,11 +305,11 @@ const styles = StyleSheet.create({
   },
   buildingName: {
     flex: 1,
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 14,
     color: Colors.textPrimary,
   },
   historyList: {
-    gap: 10,
+    gap: 12,
   },
 });

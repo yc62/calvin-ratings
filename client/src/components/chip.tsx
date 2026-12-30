@@ -17,7 +17,7 @@ interface ChipProps {
 }
 
 /**
- * A pill-shaped selectable button, used for filter chips (e.g. noise
+ * A small selectable button, used for filter chips (e.g. noise
  * levels, amenities, categories). Shows an optional icon and label, and
  * changes appearance when selected, pressed, or disabled.
  *
@@ -53,9 +53,9 @@ export function Chip({ label, selected, onPress, icon, disabled }: ChipProps) {
 
 const styles = StyleSheet.create({
   chip: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 8,
-    borderRadius: 999,
+    borderRadius: 8,
     backgroundColor: Colors.surfaceAlt,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   content: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
   },
   label: {
     fontFamily: Typography.medium,

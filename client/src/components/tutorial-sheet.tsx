@@ -19,14 +19,14 @@ interface TutorialStep {
  */
 export const TUTORIAL_STEPS: TutorialStep[] = [
   {
-    icon: 'sparkles-outline',
+    icon: 'search-outline',
     title: 'Ask for a spot',
     body: 'Type what you need in the search bar on Home, like "quiet study spot near the library", and get a suggestion.',
   },
   {
     icon: 'pulse-outline',
     title: 'See what is happening now',
-    body: 'The Live Activity Feed on Home shows the latest ratings from other students: how busy and how loud each space is right now.',
+    body: 'The Live activity feed on Home shows the latest ratings from other students: how busy and how loud they found each space.',
   },
   {
     icon: 'add-circle-outline',
@@ -41,7 +41,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
   {
     icon: 'bookmark-outline',
     title: 'Save your favorites',
-    body: 'Tap the bookmark on a space to save it. Your saved spots and settings, like Anonymous Mode, are on Profile.',
+    body: 'Tap the bookmark on a space to save it. Your saved spots and settings, like Anonymous mode, are on Profile.',
   },
 ];
 

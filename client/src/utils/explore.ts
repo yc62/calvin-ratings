@@ -36,10 +36,23 @@ export interface ExploreGroup {
   rows: ExploreRow[];
 }
 
+/**
+ * Whether a space's crowd level is real. A space nobody has rated reports 0%
+ * busy, which means "unknown", not "empty".
+ */
+export function hasCrowdData(space: Space, summary: RatingSummary): boolean {
+  return summary.count > 0 || space.crowdRating > 0;
+}
+
 function compareRows(sort: ExploreSort) {
   return (a: ExploreRow, b: ExploreRow): number => {
     if (sort === 'least-busy') {
-      return a.space.crowdRating - b.space.crowdRating || b.summary.average - a.summary.average;
+      // Spaces with no crowd data go last instead of counting as empty.
+      return (
+        Number(hasCrowdData(b.space, b.summary)) - Number(hasCrowdData(a.space, a.summary)) ||
+        a.space.crowdRating - b.space.crowdRating ||
+        b.summary.average - a.summary.average
+      );
     }
     if (sort === 'best-rated') {
       return b.summary.average - a.summary.average || b.summary.count - a.summary.count;
@@ -53,6 +66,7 @@ function compareRows(sort: ExploreSort) {
  *
  * Rows inside a building follow the chosen sort, and buildings are ordered by
  * their first (best) row, so the top of the list is always the best match.
+ * "Least busy" lists spaces nobody has rated after the rated ones.
  * Spaces whose building is unknown come last. Buildings without usable hours
  * count as open, so "Open now" never hides places we cannot judge.
  */

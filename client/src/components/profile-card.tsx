@@ -1,4 +1,3 @@
-import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Colors } from '@/constants/colors';
@@ -11,8 +10,7 @@ interface ProfileCardProps {
 
 /**
  * The user's profile card on the profile screen. Shows a circular avatar
- * with the user's initials, their name, email, and a faint Calvin logo
- * watermark in the corner.
+ * with the user's initials, next to their name and email.
  *
  * @param name - The user's display name (used to derive the initials).
  * @param email - The user's email shown under the name.
@@ -29,12 +27,13 @@ export function ProfileCard({ name, email }: ProfileCardProps) {
 
   return (
     <View style={styles.card}>
-      <Image source={require('@/assets/images/calvin_logo.webp')} style={styles.watermark} contentFit="contain" />
       <View style={styles.avatar}>
         <Text style={styles.avatarText}>{initials}</Text>
       </View>
-      <Text style={styles.name}>{name}</Text>
-      <Text style={styles.email}>{email}</Text>
+      <View style={styles.text}>
+        <Text style={styles.name}>{name}</Text>
+        <Text style={styles.email}>{email}</Text>
+      </View>
     </View>
   );
 }
@@ -42,36 +41,31 @@ export function ProfileCard({ name, email }: ProfileCardProps) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: Colors.maroon,
-    borderRadius: 20,
-    padding: 20,
+    borderRadius: 16,
+    padding: 16,
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    overflow: 'hidden',
+    gap: 16,
   },
-  watermark: {
-    position: 'absolute',
-    top: -20,
-    right: -20,
-    width: 120,
-    height: 120,
-    opacity: 0.12,
+  text: {
+    flex: 1,
+    gap: 4,
   },
   avatar: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     backgroundColor: Colors.gold,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 4,
   },
   avatarText: {
-    fontFamily: Typography.extraBold,
-    fontSize: 22,
+    fontFamily: Typography.semiBold,
+    fontSize: 20,
     color: Colors.maroonDark,
   },
   name: {
-    fontFamily: Typography.extraBold,
+    fontFamily: Typography.semiBold,
     fontSize: 18,
     color: Colors.white,
   },
@@ -79,6 +73,5 @@ const styles = StyleSheet.create({
     fontFamily: Typography.medium,
     fontSize: 13,
     color: Colors.goldSoft,
-    marginBottom: 6,
   },
 });

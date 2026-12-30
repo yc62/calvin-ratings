@@ -20,13 +20,10 @@ interface FavoriteSpotRowProps {
 export function FavoriteSpotRow({ name, onRemove }: FavoriteSpotRowProps) {
   return (
     <View style={styles.row}>
-      <View style={styles.iconWrap}>
-        <Ionicons name="bookmark" size={16} color={Colors.maroon} />
-      </View>
       <Text style={styles.name}>{name}</Text>
       {/* Remove button; hitSlop enlarges its tap target. */}
-      <PressableScale onPress={onRemove} hitSlop={8}>
-        <Ionicons name="close-circle" size={20} color={Colors.textMuted} />
+      <PressableScale onPress={onRemove} hitSlop={8} accessibilityRole="button" accessibilityLabel={`Unpin ${name}`}>
+        <Ionicons name="close" size={18} color={Colors.textSecondary} />
       </PressableScale>
     </View>
   );
@@ -36,23 +33,15 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  iconWrap: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: Colors.surfaceAlt,
-    alignItems: 'center',
-    justifyContent: 'center',
+    gap: 12,
+    paddingVertical: 8,
+    // Lines the name up with the building's name above it.
+    paddingLeft: 26,
   },
   name: {
     flex: 1,
-    fontFamily: Typography.semiBold,
-    fontSize: 13,
+    fontFamily: Typography.medium,
+    fontSize: 14,
     color: Colors.textPrimary,
   },
 });

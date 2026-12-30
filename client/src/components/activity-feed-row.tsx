@@ -9,10 +9,10 @@ import type { ActivityFeedItem } from '@/types';
 
 // Maps each noise level to a matching volume icon for the feed row.
 const NOISE_ICON: Record<ActivityFeedItem['noise'], keyof typeof Ionicons.glyphMap> = {
-  whisper: 'volume-mute',
-  lowBuzz: 'volume-low',
-  social: 'volume-medium',
-  loud: 'volume-high',
+  whisper: 'volume-mute-outline',
+  lowBuzz: 'volume-low-outline',
+  social: 'volume-medium-outline',
+  loud: 'volume-high-outline',
 };
 
 /**
@@ -20,21 +20,28 @@ const NOISE_ICON: Record<ActivityFeedItem['noise'], keyof typeof Ionicons.glyphM
  * location's current activity: its name, a message describing what's
  * happening, the noise level, and when it was last updated.
  * Built from real ratings by utils/activity-feed.ts.
- * 
+ *
  * @param item - The activity feed entry to render.
+ * @param isLast - Leaves out the divider, so the last row doesn't double the card's border.
  * @param onPress - Opens the rating; without it the row can't be tapped.
  */
-export function ActivityFeedRow({ item, onPress }: { item: ActivityFeedItem; onPress?: () => void }) {
+export function ActivityFeedRow({
+  item,
+  isLast = false,
+  onPress,
+}: {
+  item: ActivityFeedItem;
+  isLast?: boolean;
+  onPress?: () => void;
+}) {
   return (
     <PressableScale
-      style={styles.row}
+      style={[styles.row, isLast && styles.lastRow]}
       onPress={onPress}
       disabled={!onPress}
       accessibilityRole={onPress ? 'button' : undefined}
       accessibilityLabel={onPress ? `Open rating for ${item.locationName}` : undefined}>
-      <View style={styles.iconWrap}>
-        <Ionicons name={NOISE_ICON[item.noise]} size={16} color={Colors.maroon} />
-      </View>
+      <Ionicons name={NOISE_ICON[item.noise]} size={18} color={Colors.textSecondary} />
       <View style={styles.content}>
         {/* The student's own headline comes first, with the place under it. */}
         {item.title ? (
@@ -60,24 +67,19 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: 12,
-    paddingVertical: 12,
+    paddingVertical: 16,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },
-  iconWrap: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: Colors.surfaceAlt,
-    alignItems: 'center',
-    justifyContent: 'center',
+  lastRow: {
+    borderBottomWidth: 0,
   },
   content: {
     flex: 1,
-    gap: 2,
+    gap: 4,
   },
   title: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 14,
     color: Colors.textPrimary,
   },
@@ -98,11 +100,10 @@ const styles = StyleSheet.create({
   metaRow: {
     flexDirection: 'row',
     gap: 4,
-    marginTop: 2,
   },
   meta: {
     fontFamily: Typography.medium,
-    fontSize: 11,
-    color: Colors.textMuted,
+    fontSize: 12,
+    color: Colors.textSecondary,
   },
 });

@@ -10,7 +10,7 @@ interface QuickRateSheetProps {
 }
 
 /**
- * The "Quick Rate This Spot" bottom sheet on the home screen. Wraps the
+ * The "Rate this spot" bottom sheet on the home screen. Wraps the
  * rating form in a bottom sheet, preselecting the given space. Submitting
  * the form forwards the rating and closes the sheet.
  *
@@ -21,10 +21,9 @@ interface QuickRateSheetProps {
  */
 export function QuickRateSheet({ visible, onClose, spaceId, onSubmit }: QuickRateSheetProps) {
   return (
-    <BottomSheet visible={visible} onClose={onClose} title="Quick Rate This Spot">
+    <BottomSheet visible={visible} onClose={onClose} title="Rate this spot">
       <RatingForm
         initialSpaceId={spaceId}
-        submitLabel="Submit Quick Rating"
         // Forward the rating to the caller, then dismiss the sheet.
         onSubmit={(input) => {
           onSubmit(input);

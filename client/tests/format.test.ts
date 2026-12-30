@@ -1,4 +1,4 @@
-import { formatDate, formatMinutesAgo, getKnightTier } from '@/utils/format';
+import { formatDate, formatMinutesAgo, getKnightTier, ratingsToNextTier } from '@/utils/format';
 
 describe('formatMinutesAgo', () => {
   it('formats minutes, hours, and days', () => {
@@ -45,6 +45,12 @@ describe('formatDate', () => {
 
   it('does not include the year', () => {
     expect(formatDate(new Date(2026, 10, 18, 12, 0).getTime())).not.toMatch(/2026/);
+  });
+});
+
+describe('ratingsToNextTier', () => {
+  it('counts down to the next tier and stops at the top', () => {
+    expect([0, 4, 5, 14, 29, 30, 40].map(ratingsToNextTier)).toEqual([5, 1, 10, 1, 1, 0, 0]);
   });
 });
 

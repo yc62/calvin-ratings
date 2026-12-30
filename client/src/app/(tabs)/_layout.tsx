@@ -1,6 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
-import Octicons from '@expo/vector-icons/Octicons';
 import { Tabs } from 'expo-router';
 import { useState } from 'react';
 
@@ -59,7 +57,7 @@ export default function TabsLayout() {
           options={{
             title: 'Add',
             tabBarAccessibilityLabel: 'Add a rating or suggest a space',
-            tabBarIcon: ({ color, size }) => <Ionicons name="add-circle-sharp" size={size} color={color as string} />,
+            tabBarIcon: ({ color, size }) => <Ionicons name="add-circle" size={size} color={color as string} />,
           }}
           listeners={({ navigation }) => ({
             tabPress: (event) => {
@@ -72,16 +70,14 @@ export default function TabsLayout() {
           name="map"
           options={{
             title: 'Map',
-            tabBarIcon: ({ color, size }) => (
-              <FontAwesome6 name="map-location-dot" size={size} color={color as string} />
-            ),
+            tabBarIcon: ({ color, size }) => <Ionicons name="map" size={size} color={color as string} />,
           }}
         />
         <Tabs.Screen
           name="profile"
           options={{
             title: 'Profile',
-            tabBarIcon: ({ color, size }) => <Octicons name="person" size={size} color={color as string} />,
+            tabBarIcon: ({ color, size }) => <Ionicons name="person" size={size} color={color as string} />,
           }}
         />
         {/* Reached from the + menu and Explore, so it has no tab of its own. It is

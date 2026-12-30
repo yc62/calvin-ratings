@@ -39,7 +39,13 @@ export function StarRating({ value, onChange, size = 22, readOnly }: StarRatingP
           );
         }
         return (
-          <PressableScale key={star} onPress={() => onChange?.(star)} hitSlop={6}>
+          <PressableScale
+            key={star}
+            onPress={() => onChange?.(star)}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel={star === 1 ? '1 star' : `${star} stars`}
+            accessibilityState={{ selected: star === Math.round(value) }}>
             <Ionicons
               name={filled ? 'star' : 'star-outline'}
               size={size}

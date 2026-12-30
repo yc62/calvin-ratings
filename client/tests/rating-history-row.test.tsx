@@ -77,7 +77,7 @@ describe('RatingHistoryRow editing', () => {
     expect(pressable(renderer, 'Save rating')).toBeUndefined();
     press(renderer, EDIT);
 
-    expect(text(renderer)).toContain('Edit Rating');
+    expect(text(renderer)).toContain('Edit rating');
     expect(renderer.root.findByProps({ accessibilityLabel: 'Rating title' }).props.value).toBe('Cozy corner');
     expect(text(renderer)).toContain('To rate another space, delete this rating and rate again.');
     expect(pressable(renderer, 'Building: Hekman Library')).toBeUndefined();
@@ -93,7 +93,7 @@ describe('RatingHistoryRow editing', () => {
     press(renderer, 'Submit rating');
 
     expect(onEdit).toHaveBeenCalledWith({ perceivedNoise: 'loud', isAnonymous: true });
-    expect(text(renderer)).not.toContain('Edit Rating');
+    expect(text(renderer)).not.toContain('Edit rating');
   });
 
   it("doesn't save when nothing changed", () => {

@@ -91,13 +91,11 @@ export function ExploreScreen() {
           style={styles.chipScroll}>
           <Chip
             label="Quiet"
-            icon="volume-low-outline"
             selected={filters.quiet}
             onPress={() => update({ quiet: !filters.quiet })}
           />
           <Chip
-            label="Open now"
-            icon="time-outline"
+            label="Open"
             selected={filters.openNow}
             onPress={() => update({ openNow: !filters.openNow })}
           />
@@ -115,16 +113,21 @@ export function ExploreScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={[styles.chipRow, styles.sortRow]}
+          contentContainerStyle={styles.sortRow}
           style={styles.chipScroll}>
           <Text style={styles.sortLabel}>Sort</Text>
+          {/* Plain text, so the sort doesn't look like more filters. */}
           {EXPLORE_SORTS.map((option) => (
-            <Chip
+            <PressableScale
               key={option.key}
-              label={option.label}
-              selected={sort === option.key}
               onPress={() => setSort(option.key)}
-            />
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel={`Sort by ${option.label.toLowerCase()}`}
+              accessibilityState={{ selected: sort === option.key }}
+              style={styles.sortOption}>
+              <Text style={[styles.sortText, sort === option.key && styles.sortTextSelected]}>{option.label}</Text>
+            </PressableScale>
           ))}
         </ScrollView>
 
@@ -144,8 +147,11 @@ export function ExploreScreen() {
                     {/* The building's photo, shown once for all its spaces. */}
                     <Image source={group.location.image} style={styles.groupImage} contentFit="cover" />
                     <Text style={styles.groupTitle}>{group.location.name}</Text>
-                    <OpenStatusBadge status={openStatus(group.location, now)} compact />
-                    <Ionicons name="chevron-forward" size={14} color={Colors.textMuted} />
+                    {/* The badge aligns itself to the top; the View keeps it centered on the name. */}
+                    <View>
+                      <OpenStatusBadge status={openStatus(group.location, now)} compact />
+                    </View>
+                    <Ionicons name="chevron-forward" size={16} color={Colors.textMuted} />
                   </PressableScale>
                 ) : (
                   <Text style={[styles.groupTitle, styles.groupHeader]}>Other spaces</Text>
@@ -169,7 +175,7 @@ export function ExploreScreen() {
           ) : (
             <View style={styles.emptyState}>
               <Text style={styles.emptyTitle}>No spaces match</Text>
-              <Text style={styles.emptySubtitle}>Try another search or fewer filters.</Text>
+              <Text style={styles.emptySubtitle}>Try another search or fewer filters</Text>
               {hasFilters ? (
                 <ActionButton label="Clear filters" variant="outline" onPress={() => setFilters(NO_EXPLORE_FILTERS)} />
               ) : null}
@@ -177,12 +183,12 @@ export function ExploreScreen() {
           )}
 
           <PressableScale style={styles.suggestCard} onPress={() => router.push('/suggestions')} accessibilityRole="button">
-            <Ionicons name="add-circle-outline" size={22} color={Colors.maroon} />
+            <Ionicons name="add-circle-outline" size={18} color={Colors.maroon} />
             <View style={styles.suggestCopy}>
               <Text style={styles.suggestTitle}>Don&apos;t see your spot?</Text>
-              <Text style={styles.suggestSubtitle}>Suggest a space or vote on what other students found.</Text>
+              <Text style={styles.suggestSubtitle}>Suggest a space or vote on what other students found</Text>
             </View>
-            <Ionicons name="chevron-forward" size={18} color={Colors.textMuted} />
+            <Ionicons name="chevron-forward" size={16} color={Colors.textMuted} />
           </PressableScale>
         </View>
       </ScrollView>
@@ -200,8 +206,8 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingHorizontal: 20,
-    marginTop: 14,
-    gap: 10,
+    marginTop: 16,
+    gap: 12,
   },
   chipScroll: {
     marginTop: 12,
@@ -212,28 +218,42 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   count: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 14,
+    fontVariant: ['tabular-nums'],
     color: Colors.textPrimary,
   },
   sortLabel: {
     fontFamily: Typography.medium,
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textSecondary,
   },
   sortRow: {
     alignItems: 'center',
+    gap: 16,
+    paddingHorizontal: 20,
+  },
+  sortOption: {
+    paddingVertical: 4,
+  },
+  sortText: {
+    fontFamily: Typography.medium,
+    fontSize: 13,
+    color: Colors.textSecondary,
+  },
+  sortTextSelected: {
+    fontFamily: Typography.semiBold,
+    color: Colors.maroon,
   },
   group: {
-    gap: 6,
-    marginBottom: 8,
+    gap: 8,
+    marginBottom: 12,
   },
   groupHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
     gap: 8,
-    paddingVertical: 2,
   },
   groupImage: {
     width: 32,
@@ -242,8 +262,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surfaceAlt,
   },
   groupTitle: {
-    fontFamily: Typography.bold,
-    fontSize: 15,
+    fontFamily: Typography.semiBold,
+    fontSize: 16,
     color: Colors.textPrimary,
   },
   groupCard: {
@@ -256,7 +276,7 @@ const styles = StyleSheet.create({
   divider: {
     height: 1,
     backgroundColor: Colors.border,
-    marginLeft: 14,
+    marginLeft: 16,
   },
   suggestCard: {
     flexDirection: 'row',
@@ -265,16 +285,15 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
     borderRadius: 16,
     borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: Colors.maroonSoft,
-    padding: 14,
+    borderColor: Colors.border,
+    padding: 16,
   },
   suggestCopy: {
     flex: 1,
-    gap: 2,
+    gap: 4,
   },
   suggestTitle: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 14,
     color: Colors.textPrimary,
   },
@@ -293,7 +312,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   emptyTitle: {
-    fontFamily: Typography.bold,
+    fontFamily: Typography.semiBold,
     fontSize: 14,
     color: Colors.textPrimary,
   },
